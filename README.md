@@ -1,16 +1,16 @@
-# 🔬 Priorly — AI-Powered Patent Prior-Art Search Engine
+# 🔬 Priorly: AI-Powered Patent Prior-Art Search Engine
 
 <p align="center">
   <strong>Search Beyond Keywords. Discover Relevant Prior Art.</strong>
 </p>
 
 <p align="center">
-  An explainable, hybrid patent retrieval system that transforms patent claims into technical elements, searches by keywords and semantic meaning, combines candidate rankings, and presents relevant patent passages with claim-element coverage and ranking insights.
+  An explainable, hybrid patent retrieval system that turns patent claims into technical elements, searches by keywords and semantic meaning, fuses the candidate rankings, and shows relevant passages with claim-element coverage and ranking insights. Every stage is measured against examiner citations.
 </p>
 
 <p align="center">
-  <a href="PENDING_DEPLOYMENT_LINK">
-    <img src="https://img.shields.io/badge/🚀_LIVE_DEMO-DEPLOYMENT_PENDING-808080?style=for-the-badge" alt="Deployment Pending">
+  <a href="https://priorly-ai-patent-search.vercel.app/wake.html">
+    <img src="https://img.shields.io/badge/🚀_LIVE_DEMO-Try_Priorly-2563EB?style=for-the-badge" alt="Live Demo">
   </a>
   <a href="https://github.com/AfzalManihar/Priorly-AI-Patent-Search">
     <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub Repository">
@@ -31,34 +31,40 @@
 
 ## 📌 Overview
 
-Patent prior-art research is challenging because technically similar inventions can be described using completely different terminology.
+Patent prior-art research is hard because technically similar inventions are often described in completely different words.
 
-Traditional keyword search may miss relevant documents when the wording differs. Semantic search can identify conceptual similarities, but may overlook exact technical terms and identifiers.
+Keyword search can miss relevant documents when the wording differs. Semantic search finds conceptual similarity but can overlook exact technical terms and identifiers.
 
-**Priorly** addresses this retrieval challenge through a multi-stage patent search pipeline.
-
-Paste a patent claim and Priorly processes it through:
+**Priorly** tackles this with a multi-stage patent search pipeline. Paste a patent claim and it goes through:
 
 - Technical claim decomposition.
-- Keyword-based BM25 retrieval.
+- Keyword retrieval with BM25.
 - Semantic dense-vector retrieval.
 - Reciprocal Rank Fusion (RRF).
 - Cross-encoder reranking.
 - Claim-element coverage analysis.
 - Passage highlighting and ranking explanations.
 
-The goal is not simply to return similar documents, but to make the retrieval process more transparent and measurable.
+The goal is not just to return similar documents, but to make retrieval **transparent and measurable**.
 
 > Priorly is a research-assistance tool. Its results are not legal determinations of patent validity, patentability, infringement, or freedom to operate.
+
+## 🖥️ Live Demo
+
+**👉 [Open the live demo](https://priorly-ai-patent-search.vercel.app/wake.html)**
+
+> ⏳ The backend sleeps when idle, so the **first load can take 2 to 3 minutes** while it wakes up. After that, searches run normally.
+
+To run it yourself, see [Installation and Setup](#️-installation-and-setup).
 
 ## 🎯 Project Goals
 
 - Improve patent discovery beyond exact keyword matching.
 - Combine lexical and semantic retrieval.
-- Make retrieval decisions easier to inspect and understand.
-- Evaluate retrieval using available examiner-citation relationships.
+- Make retrieval decisions easy to inspect.
+- Evaluate honestly against examiner-citation relationships.
 - Provide a practical interface for patent research workflows.
-- Build a modular system that can be measured and improved stage by stage.
+- Keep the system modular so each stage can be measured and improved.
 
 ## ✨ Key Features
 
@@ -67,100 +73,76 @@ The goal is not simply to return similar documents, but to make the retrieval pr
 | 🔍 Claim-Based Search | Search using natural-language patent claims. |
 | 🧩 Claim Decomposition | Break complex claims into smaller technical elements. |
 | 🔤 BM25 Retrieval | Retrieve documents using technical keyword relevance. |
-| 🧠 Dense Retrieval | Discover conceptually similar patent passages using embeddings. |
-| 🔀 Hybrid Retrieval | Combine lexical and semantic rankings using RRF. |
+| 🧠 Dense Retrieval | Find conceptually similar passages using embeddings. |
+| 🔀 Hybrid Retrieval | Combine lexical and semantic rankings with RRF. |
 | 🎯 Cross-Encoder Reranking | Reassess and reorder candidate passages. |
-| 💡 HyDE Query Enhancement | Support hypothetical-document-based semantic retrieval. |
+| 💡 HyDE Query Enhancement | Hypothetical-document-based semantic retrieval. |
 | 📍 Passage Highlighting | Highlight matching technical content. |
-| 🧩 Element Coverage | Show which claim elements are represented in retrieved passages. |
-| 🔎 Ranking Trace | Expose available retrieval and ranking signals. |
-| 🤖 AI Explanations | Generate contextual explanations using the configured LLM. |
-| 💾 Search History | Store and retrieve previous search records. |
-| 📄 PDF Reports | Generate downloadable patent-search reports. |
-| 📊 Benchmark Dashboard | Inspect configured retrieval evaluation results. |
+| 🧩 Element Coverage | Show which claim elements appear in retrieved passages. |
+| 🔎 Ranking Trace | Expose the retrieval and ranking signals. |
+| 🤖 AI Explanations | Contextual explanations using the configured LLM. |
+| 💾 Search History | Store and revisit previous searches. |
+| 📄 PDF Reports | Downloadable patent-search reports. |
+| 📊 Benchmark Dashboard | Inspect retrieval evaluation results. |
 | 📥 CSV Export | Export supported report and benchmark data. |
 | ⚙️ Configurable Backends | Switch between offline and model-backed components. |
-| 🛡️ Application Safeguards | Apply request validation, rate limits, and security controls. |
+| 🛡️ Guardrails | Prompt-injection screening, output checks, rate limits. |
 
 Feature availability depends on the active configuration, corpus, and connected services.
 
-## 🖥️ Live Application
-
-**Deployment status: Pending**
-
-**Live Demo:** `PENDING_DEPLOYMENT_LINK`
-
-The public deployment URL will be added after deployment and end-to-end verification.
-
-Until then, Priorly can be run locally using the installation instructions below.
-
 ## 🏗️ System Architecture
 
-Priorly follows a modular retrieval architecture. Each stage has a separate responsibility, making the pipeline easier to evaluate, debug, and improve.
+Each stage has a separate responsibility, which makes the pipeline easy to evaluate, debug, and improve.
 
-### End-to-End Workflow
-
-```mermaid
-flowchart TD
-    A[Patent Claim] --> B[Input Validation]
-    B --> C[Claim Decomposition]
-    C --> D[Technical Claim Elements]
-    D --> E[Query Enhancement / HyDE]
-
-    E --> F[BM25 Retrieval]
-    E --> G[Dense Vector Retrieval]
-
-    F --> H[Candidate Pool]
-    G --> H
-
-    H --> I[Reciprocal Rank Fusion]
-    I --> J[Candidate Selection]
-    J --> K[Cross-Encoder Reranking]
-
-    K --> L[Ranked Patent Passages]
-    L --> M[Element Coverage]
-    L --> N[Passage Highlighting]
-    L --> O[Ranking Trace]
-    L --> P[AI-Assisted Explanation]
-
-    M --> Q[Research Results]
-    N --> Q
-    O --> Q
-    P --> Q
-
-    Q --> R[Saved Reports]
-    Q --> S[PDF / CSV Export]
+```text
+Patent Claim
+   │
+   ▼
+Input Validation + Guardrails
+   │
+   ▼
+Claim Decomposition  →  Technical Claim Elements
+   │
+   ▼
+Query Enhancement (HyDE)
+   │
+   ├────────────► BM25 Retrieval ───────┐
+   │                                    ▼
+   └────────────► Dense Retrieval ──► Candidate Pool
+                  (BGE + Qdrant)          │
+                                          ▼
+                              Reciprocal Rank Fusion
+                                          │
+                                          ▼
+                              Cross-Encoder Reranking
+                                          │
+                                          ▼
+                               Ranked Patent Passages
+                  ┌───────────┬───────────┼────────────┐
+                  ▼           ▼           ▼            ▼
+            Element      Passage      Ranking       AI-assisted
+            Coverage   Highlighting     Trace       Explanation
+                  └───────────┴───────────┴────────────┘
+                                          │
+                                          ▼
+                       Research Results → Saved Reports → PDF / CSV
 ```
 
 ### How the Pipeline Works
 
-**1. Claim Decomposition**
+**1. Claim Decomposition.** The claim is split into smaller technical elements so the system can search for individual concepts instead of relying only on the original sentence.
 
-The submitted claim is analyzed and separated into smaller technical elements. This helps the system search for individual concepts rather than relying only on the original sentence.
+**2. Query Enhancement (HyDE).** Hypothetical Document Embeddings generate an expanded technical description to support semantic retrieval.
 
-**2. Query Enhancement — HyDE**
+**3. Lexical Retrieval (BM25).** Finds passages with the relevant technical terminology and preserves exact keyword matches.
 
-Hypothetical Document Embeddings can generate an expanded technical description to support semantic retrieval.
+**4. Dense Retrieval (BGE + Qdrant).** BGE converts patent passages into vectors, and Qdrant retrieves candidates by similarity.
 
-**3. Lexical Retrieval — BM25**
+**5. Reciprocal Rank Fusion (RRF).** Merges lexical and semantic rankings into one candidate list.
 
-BM25 identifies passages containing relevant technical terminology and helps preserve exact keyword matches.
+**6. Cross-Encoder Reranking.** A BGE cross-encoder scores candidate relevance more directly and reorders the passages.
 
-**4. Dense Retrieval — BGE**
-
-The BGE embedding model converts patent passages into vector representations. Qdrant supports similarity-based candidate retrieval.
-
-**5. Reciprocal Rank Fusion — RRF**
-
-RRF combines lexical and semantic rankings into a unified candidate list.
-
-**6. Cross-Encoder Reranking**
-
-A BGE cross-encoder evaluates candidate relevance more directly and reorders the retrieved passages.
-
-**7. Result Analysis**
-
-The application presents available patent information, matching passages, claim-element coverage, ranking signals, and configured AI explanations.
+**7. Result Analysis.** The app presents patent information, matching passages, claim-element coverage, ranking signals, and AI explanations.
 
 ## 🧠 Technology Stack
 
@@ -204,169 +186,105 @@ Priorly supports lightweight offline backends as well as model-backed retrieval.
 | `RERANK_BACKEND` | `lexical` | `bge` |
 | `LLM_BACKEND` | `heuristic` | `groq` |
 
-### Offline Mode
+**Offline mode** uses TF-IDF instead of BGE embeddings, lexical scoring instead of the cross-encoder, and rule-based decomposition with templated explanations instead of live LLM calls. It is useful for development and automated tests, and should not be read as full semantic retrieval.
 
-Offline mode uses:
-
-- TF-IDF instead of BGE semantic embeddings.
-- Lexical scoring instead of cross-encoder reranking.
-- Rule-based decomposition and templated explanations instead of live LLM inference.
-
-This mode is useful for development and automated testing. It should not be interpreted as full semantic retrieval or real LLM inference.
-
-### Real Model Mode
-
-The model-backed configuration enables:
-
-- BGE dense embeddings.
-- Qdrant vector retrieval.
-- BGE cross-encoder reranking.
-- Groq-based claim decomposition, query enhancement, and explanations.
-
-Real model execution requires the appropriate dependencies, model availability, hardware resources, and provider configuration.
+**Real model mode** enables BGE embeddings, Qdrant retrieval, BGE cross-encoder reranking, and Groq-based decomposition, query enhancement, and explanations. It needs the right dependencies, model downloads, hardware, and provider configuration.
 
 ## 📚 Patent Data and Benchmarking
 
-Priorly is designed to evaluate patent retrieval against available prior-art relationships, including examiner-cited patent references.
+Priorly is evaluated against prior-art relationships, including examiner-cited patent references.
 
 ### Why Examiner Citations?
 
-Examiner citations provide useful relevance signals for patent retrieval research.
+They give a real relevance signal drawn from patent examination records instead of hand-invented examples.
 
-They help construct evaluation queries and ground-truth relationships from patent examination records rather than relying entirely on manually invented examples.
+However, examiner citations are incomplete. A patent that was not cited is not necessarily irrelevant.
 
-However, examiner citations are incomplete. A document that was not cited is not necessarily irrelevant.
-
-**Benchmark scores therefore represent retrieval performance against the available citation ground truth, not absolute patent-relevance accuracy.**
-
-### Data Preparation Workflow
-
-```mermaid
-flowchart TD
-    A[Patent Source Data] --> B[Patent Records]
-    A --> C[Claims and Abstracts]
-    A --> D[Citation Relationships]
-
-    B --> E[Corpus Builder]
-    C --> E
-    D --> F[Ground Truth]
-
-    E --> G[Patent Corpus]
-    G --> H[Query Builder]
-    F --> H
-
-    H --> I[Development Split]
-    H --> J[Validation Split]
-    H --> K[Test Split]
-
-    I --> L[Retrieval Evaluation]
-    J --> L
-    K --> L
-
-    L --> M[Benchmark Report]
-```
+**Benchmark scores therefore measure retrieval against the available citation ground truth, not absolute patent-relevance accuracy.**
 
 ### Evaluation Leakage Controls
-
-The evaluation workflow is designed to apply these safeguards:
 
 - A query patent must not appear in its own retrieved results.
 - Retrieved patents must satisfy the configured earlier-year restriction.
 - Development data is used for tuning.
 - Validation data is used for model and configuration selection.
-- Test data is reserved for final reporting.
-
-These controls help reduce evaluation leakage and make retrieval measurements more meaningful.
+- Test data is reserved for final reporting and was run once.
 
 ## 📊 Evaluation Metrics
 
-The evaluation framework supports information retrieval metrics including:
-
 | Metric | Purpose |
 |---|---|
-| Precision@K | Measures relevant documents among the top K results. |
-| Recall@K | Measures how many known relevant documents are retrieved. |
-| MRR | Measures the position of the first relevant result. |
-| nDCG@K | Measures ranking quality with position-sensitive relevance. |
-| Bootstrap Confidence Intervals | Estimates uncertainty around measured metrics. |
+| Precision@K | Relevant documents among the top K results. |
+| Recall@K | How many known relevant documents are retrieved. |
+| MRR | Position of the first relevant result. |
+| nDCG@K | Ranking quality with position-sensitive relevance. |
+| Bootstrap Confidence Intervals | Uncertainty around measured metrics. |
 
-### Stage-Level Evaluation
+The pipeline supports comparisons across dense retrieval, hybrid retrieval, reranking, and configurable stage skipping, on development, validation, and test splits.
 
-The modular pipeline supports comparisons across retrieval stages:
+## 📈 Measured Retrieval Results
 
-- Dense retrieval.
-- Hybrid retrieval.
-- Reranking.
-- Configurable stage skipping.
-- Development, validation, and test splits.
+Results below use the real patent corpus and examiner-citation ground truth. They are subset measurements, not results across the complete dataset.
 
-Actual metric values should be generated using the configured real corpus and benchmark. Sample-corpus metrics must not be presented as real-world patent retrieval performance.
-
-## Measured Retrieval Results
-
-Results below use the real patent corpus and examiner-citation ground truth. These are subset measurements, not results across the complete dataset.
-
-### Development split (20 queries ? Decompose + HyDE run)
+### Development split (20 queries, Decompose + HyDE run)
 
 | Run | Dense Recall@10 (95% CI) | Hybrid Recall@10 (95% CI) | Hybrid + rerank Recall@10 (95% CI) | + Decompose/HyDE Recall@10 (95% CI) | Precision@10 (Dense / Hybrid / Hybrid+rerank / Decompose+HyDE) | MRR (Dense / Hybrid / Hybrid+rerank / Decompose+HyDE) |
 |---|---:|---:|---:|---:|---:|---:|
 | DEV, 20 queries; Groq `openai/gpt-oss-120b`; `llm_layers_skipped=False`; degraded count 0 | 0.12 [0.01, 0.28] | 0.11 [0.0, 0.27] | 0.11 [0.0, 0.27] | 0.10 [0.0, 0.25] | 0.02 / 0.01 / 0.01 / 0.01 | 0.09 / 0.07 / 0.03 / 0.04 |
 
-All four confidence intervals overlap; there is no measurable improvement at n=20. This 20-query DEV run is not comparable with the 60-query DEV table below (different n).
+All four confidence intervals overlap, so there is no measurable improvement at n=20. This run is not comparable with the 60-query DEV table below (different n).
 
 ### Development split (60 queries)
 
 | Retrieval stage | Recall@10 | 95% CI | Precision@10 | MRR |
 |---|---:|---:|---:|---:|
-| Dense only | 0.1453 | 0.0763–0.2283 | 0.0400 | 0.1455 |
-| Hybrid (BM25 + RRF) | 0.1352 | 0.0712–0.2086 | 0.0467 | 0.1638 |
-| Hybrid + cross-encoder rerank | 0.1118 | 0.0522–0.1860 | 0.0350 | 0.1056 |
+| Dense only | 0.1453 | 0.0763 to 0.2283 | 0.0400 | 0.1455 |
+| Hybrid (BM25 + RRF) | 0.1352 | 0.0712 to 0.2086 | 0.0467 | 0.1638 |
+| Hybrid + cross-encoder rerank | 0.1118 | 0.0522 to 0.1860 | 0.0350 | 0.1056 |
 
-### Test split (40 queries; run once)
+### Test split (40 queries, run once)
 
 | Retrieval stage | Recall@10 | 95% CI | Precision@10* | MRR* |
 |---|---:|---:|---:|---:|
-| Dense only | 0.1001 | 0.0323–0.1795 | 0.03 | 0.17 |
-| Hybrid (BM25 + RRF) | 0.1113 | 0.0426–0.1924 | 0.04 | 0.15 |
-| Hybrid + cross-encoder rerank | 0.0976 | 0.0300–0.1767 | 0.03 | 0.10 |
+| Dense only | 0.1001 | 0.0323 to 0.1795 | 0.03 | 0.17 |
+| Hybrid (BM25 + RRF) | 0.1113 | 0.0426 to 0.1924 | 0.04 | 0.15 |
+| Hybrid + cross-encoder rerank | 0.0976 | 0.0300 to 0.1767 | 0.03 | 0.10 |
 
 *Test precision and MRR are shown at the two-decimal precision printed by the evaluation output.
 
-### Interpretation and limitations
+### Interpretation and Limitations
 
-- Corpus: 5,803 patents (5,799 with claims), 123,901 chunks, no description paragraphs; years 1976-2017.
-- Query collection: 941 queries (376 DEV, 185 VAL, 380 TEST). Reported DEV and TEST results use subsets of 60 and 40 queries respectively.
-- Reranker: top 20 candidates and 3 passages per patent.
-- Examiner citations are incomplete relevance labels; scores are lower bounds, not absolute patent-relevance accuracy.
-- All reported 95% Recall@10 confidence intervals overlap. No measurable difference or improvement between stages is established.
-- The 60-query DEV and 40-query TEST tables report configurations without claim decomposition or HyDE; the separate 20-query DEV run is reported above.
-- These results do not support a claim that reranking improves retrieval.
-- The TEST split was run once and is frozen; do not regenerate or tune against it.
+- **Corpus:** 5,803 patents (5,799 with claims), 123,901 chunks, no description paragraphs, years 1976 to 2017.
+- **Queries:** 941 total (376 DEV, 185 VAL, 380 TEST). Reported DEV and TEST results use subsets of 60 and 40 queries.
+- **Reranker:** top 20 candidates, 3 passages per patent.
+- Examiner citations are incomplete relevance labels, so scores are lower bounds.
+- **All reported 95% Recall@10 confidence intervals overlap. No measurable difference between stages is established, and these results do not support a claim that reranking improves retrieval.**
+- The 60-query DEV and 40-query TEST tables use configurations without claim decomposition or HyDE.
+- The TEST split was run once and is frozen. Do not regenerate or tune against it.
+
+> I would rather report an honest, measured result than a polished claim. The value of this project is the evaluation harness that makes such conclusions possible.
 
 ## 📄 Reports and Data Management
 
 | Capability | Description |
 |---|---|
-| Search History | Store and retrieve previous search records. |
+| Search History | Store and retrieve previous searches. |
 | Saved Reports | Save selected patent-search results. |
 | PDF Export | Generate downloadable PDF reports. |
-| CSV Export | Export supported report and benchmark information. |
+| CSV Export | Export report and benchmark information. |
 | SQLite Storage | Persist application records and LLM cache. |
-| Search Deletion | Delete an individual stored search where supported. |
-| Data Erasure | Clear configured stored application data through the deletion workflow. |
-
-Claims and search records should be handled according to the application's configured privacy and retention behaviour.
+| Search Deletion | Delete an individual stored search. |
+| Data Erasure | Clear stored application data through the deletion workflow. |
 
 ## ⚙️ Installation and Setup
 
 ### Requirements
 
-- Python 3.10 or newer.
-- Git.
+- Python 3.10 or newer, and Git.
 - Windows, macOS, or Linux.
-- Sufficient RAM and disk space for selected models and patent data.
+- Enough RAM and disk for the selected models and patent data.
 - Docker only for the containerized workflow.
-- Groq API key only when using the Groq backend.
+- A Groq API key only when using the Groq backend.
 
 ### 1. Clone the Repository
 
@@ -398,13 +316,7 @@ pip install -r backend/requirements-dev.txt
 make serve
 ```
 
-Open the application:
-
-```text
-http://localhost:8000
-```
-
-Available pages:
+Open `http://localhost:8000`.
 
 | Page | URL |
 |---|---|
@@ -424,15 +336,13 @@ make test
 make eval
 ```
 
-The benchmark uses the corpus and benchmark paths configured for the application.
-
 ### 6. Run with Docker
 
 ```bash
 docker compose up --build
 ```
 
-The Docker workflow is intended to run the application with its configured Qdrant service.
+The Docker workflow runs the application with its configured Qdrant service.
 
 ## ⚙️ Configuring Real Models
 
@@ -448,7 +358,7 @@ Create a local environment file:
 Copy-Item .env.example .env
 ```
 
-Configure the required values in `.env`:
+Configure `.env`:
 
 ```dotenv
 DENSE_BACKEND=bge
@@ -464,103 +374,105 @@ RERANK_MODEL=BAAI/bge-reranker-base
 QDRANT_URL=:memory:
 ```
 
-For a persistent local Qdrant server, configure its reachable URL instead:
+For a persistent local Qdrant server:
 
 ```dotenv
 QDRANT_URL=http://localhost:6333
 ```
 
-Start Qdrant separately if using the server URL:
-
 ```bash
 docker run -p 6333:6333 qdrant/qdrant
 ```
 
-**Important:** Real model configuration can require model downloads, RAM, disk space, internet connectivity, and provider quota. Offline tests do not validate live integrations.
-
-Never commit `.env` or actual API credentials.
+**Important:** Real model mode can require model downloads, RAM, disk space, internet access, and provider quota. Never commit `.env` or real API keys.
 
 ## 🧪 Testing and Verification
 
-Priorly includes automated tests covering:
+Automated tests cover:
 
-- Retrieval pipeline components.
-- Claim decomposition and pipeline stages.
-- API endpoints and error handling.
-- Search validation and rate limiting.
+- Retrieval pipeline components and claim decomposition.
+- API endpoints, error handling, search validation, and rate limiting.
 - Server-sent event streaming.
 - Report generation and export.
-- Application settings.
-- Qdrant retrieval code paths.
+- Application settings and Qdrant retrieval code paths.
 - Ingestion and query-building workflows.
 - Evaluation metrics and leakage controls.
-- Production-oriented application behaviour.
-
-Run the test suite:
+- Guardrails and production-oriented behaviour.
 
 ```bash
-make test
+make test    # run the test suite
+make check   # additional checks
 ```
-
-Run additional checks:
-
-```bash
-make check
-```
-
-### Testing Integrity
 
 | Test Type | What It Validates |
 |---|---|
 | Unit Tests | Individual application components. |
 | Mocked Integration Tests | Application logic against simulated dependencies. |
 | Offline Pipeline Tests | Retrieval stages using offline backends. |
-| Real Model Tests | Actual inference using selected models. |
-| Live API Tests | External provider connectivity and responses. |
-| Real Corpus Evaluation | Retrieval against configured real benchmark data. |
-| Browser Testing | Actual interface behaviour in a browser. |
+| Real Model Tests | Actual inference with the selected models. |
+| Real Corpus Evaluation | Retrieval against the configured real benchmark data. |
 
-Passing mocked or offline tests does not prove that live model inference, external APIs, or production deployment are working.
+Passing mocked or offline tests alone does not prove live model inference or deployment health.
 
-## 🔐 Security, Privacy and Reliability
+## 🛡️ Application Safety, Guardrails and Usage Controls
 
-Priorly includes application-level safeguards such as:
+### 1. Prompt-Injection Protection
 
-- Request validation.
-- Configurable rate limiting.
-- Security response headers.
-- API error handling.
-- Configurable provider credentials.
-- Protection against returning provider API keys through application endpoints.
-- Search history and data deletion controls.
-- SQLite-backed application storage.
-- Request tracing and application metrics.
+The Guardrails module (`backend/app/guardrails.py`) screens incoming claim text before it reaches retrieval and LLM processing. It checks for:
 
-Production deployment should use HTTPS, secure environment configuration, database protection, and operational monitoring.
+- Prompt injection and instruction overrides.
+- System prompt extraction attempts.
+- Role hijacking and impersonation.
+- Fake instruction delimiters.
+- Requests to reveal secrets.
+- Multilingual instruction overrides.
+- Hidden and unusual Unicode characters.
 
-Never commit:
+Blocked requests are rejected with HTTP `422` and the `guardrail_blocked` error code.
 
-- `.env` files.
-- API keys or credentials.
-- Private datasets and raw patent data.
-- Local databases and vector-store files.
-- Virtual environments and generated caches.
+### 2. Model Output Protection
+
+- Detection of internal canary-marker leakage.
+- Rejection of responses that violate output safeguards.
+- Sensitive-value redaction in logs.
+- Untrusted patent content is never treated as trusted instructions.
+
+These are an additional safety layer. They do not guarantee that every attack or model error is caught.
+
+### 3. Safety Dashboard
+
+| Capability | Description |
+|---|---|
+| Guardrail Policies | View configured input and output safeguards. |
+| Attack Tester | Submit sample text and inspect the decision. |
+| Self-Test | Run the guardrail test suite via `/api/guardrails/selftest`. |
+| Event History | Inspect recent events via `/api/guardrails/events`. |
+| Input Validation | Check text via `/api/guardrails/check`. |
+| Log Redaction | Redact supported sensitive values from logs. |
+
+### 4. LLM Token Accounting
+
+Token usage returned by the Groq API is recorded and exposed through `GET /api/usage`, the sidebar usage meter, and the Observability dashboard (24-hour usage, task-level usage, cache savings, usage history).
+
+### 5. Daily Token Limit
+
+```dotenv
+DAILY_TOKEN_LIMIT=200000
+```
+
+The application checks recorded consumption before a new LLM request and stops requests once the limit is reached. This is a pre-request check, not a strict provider-side reservation, so a request already in progress can exceed the limit.
 
 ## 📈 Observability
 
 | Endpoint / Feature | Purpose |
 |---|---|
 | `GET /api/health` | Application health information. |
-| `GET /api/metrics` | Configured application metrics. |
+| `GET /api/metrics` | Application metrics. |
 | Request Logs | Request identifiers, status, and timing. |
-| Search Logs | Search-stage timings and degraded-stage information. |
+| Search Logs | Stage timings and degraded-stage information. |
 | LLM Cache | Cache-related usage information. |
 
-Performance targets must be measured on the intended deployment and corpus before being reported as achieved.
-
 ## 🔗 API Reference
-
-The documented API surface includes:
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -568,7 +480,7 @@ The documented API surface includes:
 | `POST` | `/api/search/stream` | Stream search progress and results. |
 | `GET` | `/api/search/{id}` | Retrieve a stored search. |
 | `DELETE` | `/api/search/{id}` | Delete a stored search. |
-| `DELETE` | `/api/data?confirm=yes` | Delete configured stored data. |
+| `DELETE` | `/api/data?confirm=yes` | Delete stored data. |
 | `GET` | `/api/benchmark` | Retrieve benchmark information. |
 | `GET` | `/api/reports` | List saved reports. |
 | `POST` | `/api/reports` | Save a report. |
@@ -578,8 +490,9 @@ The documented API surface includes:
 | `PUT` | `/api/settings` | Update supported settings. |
 | `GET` | `/api/health` | Health information. |
 | `GET` | `/api/metrics` | Application metrics. |
+| `GET` | `/api/usage` | LLM token usage. |
 
-The interactive API documentation at `/docs` is the authoritative reference for the running application's routes and schemas.
+The interactive docs at `/docs` are the authoritative reference for routes and schemas.
 
 ## 📁 Project Structure
 
@@ -603,6 +516,7 @@ priorly/
 │   │   ├── fusion.py
 │   │   ├── rerank.py
 │   │   ├── llm.py
+│   │   ├── guardrails.py
 │   │   ├── highlight.py
 │   │   ├── report_pdf.py
 │   │   ├── corpus.py
@@ -632,157 +546,51 @@ This is a representative layout. The actual repository tree is authoritative.
 
 ## 📋 Product Requirements Document
 
-Priorly's product requirements are documented in:
+Requirements are documented in `docs/PRD.md`. See **Section 17** for requirement-to-code-and-test traceability and **Section 20** for implemented and outstanding requirements. Check implementation status against the current code and tests.
 
-`docs/PRD.md`
-
-The PRD defines the intended system behaviour, functional requirements, non-functional requirements, and implementation mapping.
-
-Important sections:
-
-- **Section 17:** Requirement-to-code-and-test traceability.
-- **Section 20:** Implemented and outstanding requirements.
-
-The published PRD includes diagrams and charts. The repository contains the text-only PRD reference.
-
-Implementation status should be checked against the current code and tests, rather than inferred solely from the specification.
-
-## 🚧 Development and Verification Status
+## ✅ Project Status
 
 | Area | Status |
 |---|---|
-| FastAPI application | Implemented |
-| Patent claim search pipeline | Implemented |
-| Claim decomposition | Implemented |
-| BM25 retrieval | Implemented |
-| Dense retrieval integration | Implemented |
-| Reciprocal Rank Fusion | Implemented |
-| Cross-encoder reranking | Implemented |
-| AI-assisted explanations | Implemented |
-| Passage highlighting | Implemented |
-| Benchmark evaluation framework | Implemented |
-| Search history and saved reports | Implemented; final verification required |
-| PDF and CSV export | Implemented; final verification required |
-| Production deployment | Pending |
-| External live patent search | Not yet verified |
-
-This status is not a claim of complete production readiness. Outstanding integrations and deployment workflows require separate verification.
+| FastAPI application | ✅ Implemented |
+| Patent claim search pipeline | ✅ Implemented |
+| Claim decomposition | ✅ Implemented |
+| BM25 retrieval | ✅ Implemented |
+| Dense retrieval (BGE + Qdrant) | ✅ Implemented |
+| Reciprocal Rank Fusion | ✅ Implemented |
+| Cross-encoder reranking | ✅ Implemented |
+| AI-assisted explanations | ✅ Implemented |
+| Passage highlighting and element coverage | ✅ Implemented |
+| Search history, saved reports, PDF and CSV export | ✅ Implemented |
+| Guardrails, token accounting, observability | ✅ Implemented |
+| Benchmark evaluation on real corpus | ✅ Completed (results above) |
+| Live demo deployment | ✅ Deployed |
+| External live patent search | ⚠️ Not verified, not part of the demo |
 
 ## 🗺️ Roadmap
 
-- Complete final report and export verification.
-- Verify clean installation and end-to-end workflows.
-- Complete real-corpus retrieval evaluation and record measured metrics.
-- Improve indexing and retrieval performance for larger corpora.
+- Improve retrieval quality: the measured Recall@10 is low and no stage is measurably better yet.
+- Try larger corpora and better indexing and chunking strategies.
+- Test a fine-tuned or domain-specific reranker and embedding model.
 - Expand verified patent-data coverage.
 - Integrate a reliable, free public live-patent search source where access permits.
-- Complete production deployment.
-- Add the verified public deployment URL and screenshots.
-- Update documentation with final measured performance.
+- Reduce demo cold-start time.
 
 ## ⚠️ Limitations and Responsible Use
 
-- Search results are limited to the configured patent corpus.
-- A local corpus is not a complete or continuously updated patent database.
-- Examiner citations provide incomplete relevance ground truth.
+- Search results are limited to the configured patent corpus (5,803 patents), which is not a complete or continuously updated patent database.
+- Examiner citations are incomplete relevance ground truth.
 - Similarity scores are not probabilities of patentability.
 - A technically similar document is not automatically legally relevant prior art.
 - AI-generated explanations can contain errors.
-- External live patent-source access is not currently verified.
+- The hosted demo has a cold start of 2 to 3 minutes on first load.
 - Model performance depends on configuration, hardware, and provider availability.
-- Production latency, accessibility, and reliability targets must be measured before being claimed.
 
 Priorly supports research and discovery. It does not replace a registered patent professional or a legal assessment.
 
-## 🛡️ Application Safety, Guardrails & Usage Controls
+## 🙏 Acknowledgements
 
-Priorly includes application-level safeguards designed to reduce prompt-injection risks, protect sensitive information, and provide visibility into LLM resource consumption.
-
-### 1. Prompt-Injection Protection
-
-The Guardrails module (`backend/app/guardrails.py`) screens incoming claim text before it reaches the retrieval and LLM processing pipeline.
-
-It checks for potentially unsafe instructions and manipulation attempts, including:
-
-- Prompt injection and instruction overrides.
-- System prompt extraction attempts.
-- Role hijacking and impersonation.
-- Fake instruction delimiters.
-- Requests to reveal secrets or sensitive information.
-- Multilingual instruction overrides.
-- Hidden and unusual Unicode characters.
-
-Requests identified as blocked are rejected with HTTP `422` and the `guardrail_blocked` error code.
-
-### 2. Model Output Protection
-
-Guardrails also inspect generated model responses before they are returned by the application.
-
-Output checks include:
-
-- Detection of internal canary-marker leakage.
-- Rejection of responses that violate configured output safeguards.
-- Sensitive-value redaction in application logs.
-- Protection against treating untrusted patent content as trusted instructions.
-
-These controls provide an additional application-level safety layer; they do not guarantee that every possible attack or model error will be detected.
-
-### 3. Safety Dashboard
-
-The application provides a dedicated **Safety** interface for inspecting and testing guardrail behaviour.
-
-| Capability | Description |
-|---|---|
-| Guardrail Policies | View the configured input and output safeguards. |
-| Attack Tester | Submit sample text and inspect the guardrail decision. |
-| Self-Test | Run the configured guardrail test suite through `/api/guardrails/selftest`. |
-| Event History | Inspect recent guardrail events through `/api/guardrails/events`. |
-| Input Validation | Check text using `/api/guardrails/check`. |
-| Log Redaction | Redact supported sensitive values from application logs. |
-
-The self-test reports measured results from its configured test cases; it should not be interpreted as proof of complete security.
-
-### 4. LLM Token Accounting
-
-Priorly records token usage returned by the Groq API for successful model responses.
-
-The usage information is available through:
-
-- `GET /api/usage`
-- The application sidebar usage meter.
-- The Observability dashboard.
-
-Available information includes:
-
-| Measurement | Purpose |
-|---|---|
-| 24-Hour Token Usage | Tracks recorded token consumption over the last 24 hours. |
-| Task-Level Usage | Breaks down usage by LLM task. |
-| Cache Savings | Shows usage-related cache savings information. |
-| Usage History | Provides recorded LLM usage information. |
-
-### 5. Daily Token Limit
-
-Priorly supports a configurable daily token limit through:
-
-```dotenv
-DAILY_TOKEN_LIMIT=200000
-```
-
-The application checks recorded token consumption before making a new LLM request. Requests are stopped when the configured limit has already been reached.
-
-**Important:** This is a pre-request usage check, not a strict provider-side quota reservation. A request already in progress can cause actual consumption to exceed the configured limit.
-
-### 6. Configuration and Privacy
-
-- Provider credentials should be stored in environment variables.
-- API keys must never be committed to the repository.
-- Sensitive values should not be exposed through application logs or API responses.
-- Usage records and guardrail events are stored using the application's configured SQLite persistence.
-
-These safeguards complement, but do not replace, production security measures such as HTTPS, secure secret management, access controls, and infrastructure monitoring.
-
-
+Built under the guidance of **Kartik Gupta Sir**. Thank you for the mentorship and for pushing me to measure the system properly instead of stopping at a demo.
 
 ## 👨‍💻 Author
 
@@ -793,11 +601,9 @@ Interested in Data Science, Machine Learning, Generative AI, Agentic AI, and bui
 - 🌐 **Portfolio:** https://afzalmanihar.github.io
 - 💻 **GitHub:** https://github.com/AfzalManihar
 - 🔗 **LinkedIn:** https://www.linkedin.com/in/afzal-manihar-bb0183308/
+- 🚀 **Live Demo:** https://priorly-ai-patent-search.vercel.app/wake.html
 - 📦 **Repository:** https://github.com/AfzalManihar/Priorly-AI-Patent-Search
 
 ## 📄 License
 
 See the `LICENSE` file in the repository for the applicable license.
-
----
-
